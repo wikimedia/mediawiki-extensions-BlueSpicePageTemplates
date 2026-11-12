@@ -47,14 +47,21 @@ class PageTemplateDAO {
 	 * @param string $description
 	 * @param string $title
 	 * @param string $namespace
+	 * @param int[] $targetNamespaces
 	 *
 	 * @return void
 	 */
-	public function insertTemplate( string $label, string $description, string $title, string $namespace ): void {
+	public function insertTemplate(
+		string $label,
+		string $description,
+		string $title,
+		string $namespace,
+		array $targetNamespaces = [ -99 ]
+	): void {
 		$set = [
 			'pt_label' => $label,
 			'pt_desc' => $description,
-			'pt_target_namespace' => json_encode( [ -99 ] ),
+			'pt_target_namespace' => json_encode( $targetNamespaces ),
 			'pt_template_title' => $title,
 			'pt_template_namespace' => $namespace
 		];
@@ -71,10 +78,17 @@ class PageTemplateDAO {
 	 * @param string $description
 	 * @param string $title
 	 * @param string $namespace
+	 * @param int[] $targetNamespaces
 	 *
 	 * @return void
 	 */
-	public function updateTemplate( string $label, string $description, string $title, string $namespace ): void {
+	public function updateTemplate(
+		string $label,
+		string $description,
+		string $title,
+		string $namespace,
+		array $targetNamespaces = [ -99 ]
+	): void {
 		$conds = [
 			'pt_template_title' => $title,
 			'pt_template_namespace' => $namespace
@@ -83,7 +97,7 @@ class PageTemplateDAO {
 		$set = [
 			'pt_label' => $label,
 			'pt_desc' => $description,
-			'pt_target_namespace' => json_encode( [ -99 ] ),
+			'pt_target_namespace' => json_encode( $targetNamespaces ),
 			'pt_template_title' => $title,
 			'pt_template_namespace' => $namespace
 		];

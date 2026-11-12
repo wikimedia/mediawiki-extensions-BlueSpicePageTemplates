@@ -204,6 +204,17 @@ class PageTemplatesProvisioner implements
 			$templateTitle = $title->getDBkey();
 			$templateNamespace = $title->getNamespace();
 			$templateExists = $this->dao->templateExists( $templateTitle, $templateNamespace );
+			$templateArgs = [
+				$pageData['label'],
+				$pageData['description'],
+				$templateTitle,
+				$templateNamespace
+			];
+			// Optional list of namespace IDs the template is offered in,
+			// otherwise the DAO falls back to all namespaces
+			if ( isset( $pageData['target_namespaces'] ) ) {
+				$templateArgs[] = array_map( 'intval', $pageData['target_namespaces'] );
+			}
 			if ( !$templateExists ) {
 				// This template was already imported, but does not exist now.
 				// It should have been removed by user, so no need to import it again
@@ -213,23 +224,13 @@ class PageTemplatesProvisioner implements
 					continue;
 				}
 
-				$this->dao->insertTemplate(
-					$pageData['label'],
-					$pageData['description'],
-					$templateTitle,
-					$templateNamespace
-				);
+				$this->dao->insertTemplate( ...$templateArgs );
 
 				$this->output->write( "Database entry in 'bs_pagetemplate' table was created\n" );
 				// Add sync record in database
 				$this->upsertEntitySyncRecord( $entityKey );
 			} else {
-				$this->dao->updateTemplate(
-					$pageData['label'],
-					$pageData['description'],
-					$templateTitle,
-					$templateNamespace
-				);
+				$this->dao->updateTemplate( ...$templateArgs );
 
 				$this->output->write( "Database entry in 'bs_pagetemplate' table was updated\n" );
 
