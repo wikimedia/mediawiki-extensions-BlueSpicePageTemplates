@@ -30,7 +30,7 @@
 	"bs-pagetemplates-tipeditdetails": "Уреди ја предлошката",
 	"bs-pagetemplates-tipdeletetemplate": "Избриши {{PLURAL:$1|ја предлошката|ги предлошките}}",
 	"bs-pagetemplates-tipaddtemplate": "Додај предлошка",
-	"bs-pagetemplates-label-tpl": "Назив на предлошката",
+	"bs-pagetemplates-label-tpl": "Име на предлошката",
 	"bs-pagetemplates-label-desc": "Опис",
 	"bs-pagetemplates-label-targetns": "Именски простор",
 	"bs-pagetemplates-label-article": "Предлошка",
